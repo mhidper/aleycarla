@@ -124,7 +124,7 @@ select{font:400 1rem var(--f-body);color:var(--ink);background:var(--paper);bord
   <a class="back" href="../../../#ale/ham">← Arte y Música de Ale</a>
   <header>
     <h1>Audiciones de Música <span>Ale</span></h1>
-    <p>Las diez audiciones de los temas 1 y 2: escúchalas con su ficha y después juega a reconocerlas con fragmentos cortos tomados al azar.</p>
+    <p>Las diez audiciones de los temas 1 y 2: escúchalas con su ficha y después juega a reconocerlas escuchando solo su principio.</p>
   </header>
   <div class="tabs" role="group" aria-label="Modo">
     <button id="tFichas" aria-pressed="true">Escuchar</button>
@@ -214,7 +214,7 @@ au.addEventListener('loadedmetadata',()=>{if(clip.pendingSeek!=null){au.currentT
 au.addEventListener('seeked',()=>{au.muted=false});
 au.addEventListener('timeupdate',()=>{if(clip.end!=null){if(au.currentTime>=clip.end){au.pause();clip.end=null}clip.onTick&&clip.onTick()}});
 au.addEventListener('pause',()=>clip.onTick&&clip.onTick());
-function randomStart(p){const d=isFinite(au.duration)&&clip.id===p.id?au.duration:p.dur;const a=p.lead+1,b=Math.max(a,d-p.trail-CLIP-1);return a+Math.random()*(b-a)}
+function randomStart(p){return p.lead} /* siempre el principio de la pieza, saltando el silencio inicial */
 function playClip(p,start){stopAll();clip.start=start;clip.end=start+CLIP;
  if(clip.id!==p.id){clip.id=p.id;au.src=URLS[p.id]}
  au.muted=true;
@@ -232,7 +232,6 @@ function wirePlayer(getPiece,getStart,setStart){
  const upd=()=>{const arc=$('#arc');if(!arc)return;const playing=!au.paused&&clip.end!=null;arc.setAttribute('stroke-dashoffset',C*(1-clipFrac()));$('#bigIco').innerHTML=playing?ICON_PAUSE:ICON_PLAY;$('#big').setAttribute('aria-label',playing?'Parar':'Escuchar el fragmento')};
  clip.onTick=upd;
  $('#big').onclick=()=>{if(!au.paused&&clip.end!=null){au.pause();clip.end=null;upd();return}playClip(getPiece(),getStart());upd()};
- $('#other').onclick=()=>{setStart(randomStart(getPiece()));playClip(getPiece(),getStart());upd()};
  upd()}
 
 /* ============ PANTALLAS ============ */
@@ -265,7 +264,7 @@ function drawRound(){const R=st.round,p=R.p;const fields=[['titulo','¿Qué piez
  const done=R.step>=3;
  $('#main').innerHTML=`<div class="sheet"><div class="meta"><span>Fragmento de ${CLIP} segundos</span></div>
  <div class="steps">${[0,1,2].map(i=>`<i class="${i<R.res.length?(R.res[i]?'okk':'ko'):i===R.step?'on':''}"></i>`).join('')}</div>
- <div class="player">${bigBtn()}<div class="pbtns"><button class="small" id="other" type="button">Otro trozo de la misma pieza</button></div></div>
+ <div class="player">${bigBtn()}</div>
  ${done?'':`<p class="q">${fields[R.step][1]}</p><div class="opts" id="opts">${(R.opts||(R.opts=optionsFor(fields[R.step][0],p))).map(o=>`<button class="opt" type="button">${esc(o)}</button>`).join('')}</div>`}
  <div id="after"></div><div class="stamp" id="stamp" hidden></div></div>`;
  wirePlayer(()=>p,()=>R.start,v=>R.start=v);
@@ -286,7 +285,7 @@ function renderPrueba(){const L=shuffle(loaded());if(!L.length){$('#main').inner
 function drawExam(){const E=st.exam;if(E.idx>=E.list.length)return examSummary();const p=E.list[E.idx];E.start=randomStart(p);
  const sel=(id,label,opts)=>`<div class="row" id="row-${id}"><label for="e-${id}">${label}</label><select id="e-${id}"><option value="">Elige…</option>${opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select></div>`;
  $('#main').innerHTML=`<div class="sheet"><div class="meta"><span>Audición ${E.idx+1} de ${E.list.length}</span></div>
- <div class="player">${bigBtn()}<div class="pbtns"><button class="small" id="other" type="button">Otro trozo</button></div></div>
+ <div class="player">${bigBtn()}</div>
  <div class="rows">${sel('titulo','Título',[...P.map(x=>x.titulo)].sort((a,b)=>a.localeCompare(b,'es')))}${sel('autor','Autor',[...AUTORES].sort((a,b)=>a.localeCompare(b,'es')))}${sel('epoca','Época',['Edad Media','Renacimiento'])}</div>
  <p class="note" id="need" hidden>Completa las tres respuestas.</p>
  <div class="actions" id="acts"><button class="primary" id="chk" type="button">Comprobar</button></div><div class="stamp" id="stamp" hidden></div></div>`;
