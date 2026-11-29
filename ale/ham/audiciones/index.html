@@ -207,7 +207,7 @@ const pool=()=>P.filter(p=>st.tema==='all'||p.tema===+st.tema);
 const loaded=()=>pool().filter(p=>URLS[p.id]);
 
 /* ============ REPRODUCTOR DE FRAGMENTOS ============ */
-const CLIP=10;
+const CLIP=20;
 const au=new Audio();au.preload='auto';
 let clip={end:null,start:0,id:null,onTick:null,pendingSeek:null};
 au.addEventListener('loadedmetadata',()=>{if(clip.pendingSeek!=null){au.currentTime=clip.pendingSeek;clip.pendingSeek=null}});
