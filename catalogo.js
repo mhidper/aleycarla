@@ -17,7 +17,7 @@ window.CATALOGO = {
         id: 'ham', nombre: 'Historia del Arte y de la Música', tono: 300, apps: [
           { titulo: 'Arte y Música: Temas 1 a 3', descripcion: 'Arte del Paleolítico (T1) y megalitismo (T2); música de la Edad Media (T1) y del Barroco (T3). Fichas ilustradas, preguntas y prueba', ruta: 'ale/ham/temas-1-2/' },
           { titulo: 'Fichas animadas: Megalitismo y Barroco', descripcion: 'Megalitismo (arte, T2) y Barroco musical (T3) paso a paso, con animaciones y preguntas al final de cada ficha', ruta: 'ale/ham/tema2-animado/' },
-          { titulo: 'Audiciones de Música', descripcion: 'Las 10 audiciones de los temas 1 y 2: fichas, juego de reconocer fragmentos y prueba', ruta: 'ale/ham/audiciones/' },
+          { titulo: 'Audiciones de Música', descripcion: 'Las audiciones de los temas 1, 2 y 3 (Edad Media, Renacimiento y Barroco): fichas, juego de reconocer fragmentos y prueba', ruta: 'ale/ham/audiciones/' },
           { titulo: 'Renacimiento musical (Tema 2)', descripcion: 'Los albores del siglo XV, el Renacimiento pleno, música religiosa, profana e instrumental, la danza y los compositores españoles (Encina, Flecha, Cetina, Cabezón, Mudarra, Narváez y Victoria). Esquema, 9 fichas animadas, 4 juegos y prueba', ruta: 'ale/ham/renacimiento/' },
           { titulo: 'Primeras civilizaciones: arte (Tema 3)', descripcion: 'Mesopotamia y Egipto: el arco, el zigurat de Ur, la Puerta de Ishtar, Gudea y Hammurabi, mastabas, pirámides e hipogeos, Abu Simbel, el canon y Nefertiti, y la pintura. Mapa, 8 fichas animadas, 4 juegos y prueba', ruta: 'ale/ham/primeras-civilizaciones/' }
         ]
