@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fracciones</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@700&display=swap">
+<style>
+/* Layout: una columna estrecha; la hoja cuadriculada del ejercicio es el centro, y la corrección usa el rotulador magenta de la profesora */
+:root{
+  --bg:#eaeff7; --paper:#fdfdfb; --grid:#e2e9f4; --ink:#1b2a4a; --muted:#56637d; --line:#cfd8e7;
+  --marker:#c0127e; --marker-soft:#fbe4f1; --ok:#17734a; --ok-soft:#ddf2e6; --btn:#1b2a4a; --btn-fg:#fdfdfb; --chip:#ffffff;
+  --f-display:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --f-body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  --f-hand:"Caveat","Comic Sans MS",cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1524; --paper:#151f36; --grid:#1d2a46; --ink:#e4eaf6; --muted:#9ba8c3; --line:#2a3856;
+  --marker:#ff5fb9; --marker-soft:#3a1a33; --ok:#4fc68c; --ok-soft:#17332a; --btn:#e4eaf6; --btn-fg:#0e1524; --chip:#18233d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1524; --paper:#151f36; --grid:#1d2a46; --ink:#e4eaf6; --muted:#9ba8c3; --line:#2a3856;
+  --marker:#ff5fb9; --marker-soft:#3a1a33; --ok:#4fc68c; --ok-soft:#17332a; --btn:#e4eaf6; --btn-fg:#0e1524; --chip:#18233d; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+.back{font-size:.9rem;color:var(--muted);text-decoration:none;font-weight:700}.back:hover{text-decoration:underline}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.5}
+.wrap{max-width:680px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+header h1{font-family:var(--f-display);font-weight:800;font-size:2rem;line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.01em}
+header h1 span{color:var(--marker);font-family:var(--f-hand);font-size:1.15em;font-weight:700;margin-left:.15em}
+header p{margin:.4em 0 0;color:var(--muted);max-width:60ch}
+.tabs{display:flex;gap:6px;background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:4px}
+.tabs button{flex:1;border:0;background:transparent;color:var(--muted);font:700 .95rem var(--f-body);padding:10px 8px;border-radius:9px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--btn);color:var(--btn-fg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1.5px solid var(--line);background:var(--chip);color:var(--ink);font:400 .9rem var(--f-body);padding:6px 12px;border-radius:999px;cursor:pointer}
+.chips button[aria-pressed="true"]{border-color:var(--ink);font-weight:700}
+.sheet{position:relative;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;border:1px solid var(--line);border-radius:6px;padding:20px 18px 22px;box-shadow:0 1px 0 var(--line),0 10px 24px -18px rgba(20,30,60,.45);display:flex;flex-direction:column;gap:16px;min-width:0}
+.meta{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.prompt{font-size:1.12rem;line-height:1.6}
+.prompt p{margin:0 0 .4em}
+.m{font-size:1.18em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.m.wrapok{white-space:normal}
+sup{font-size:.68em;line-height:0}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.9em;margin:0 .12em;line-height:1.15}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
+.fields{display:flex;flex-direction:column;gap:14px}
+.field label{display:block;font-weight:700;font-size:.92rem;margin-bottom:4px}
+.frow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.in{font:400 1.15rem var(--f-body);color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0;width:100%;max-width:280px;font-variant-numeric:tabular-nums}
+.in:focus,.opt:focus-visible,button:focus-visible{outline:3px solid var(--marker);outline-offset:2px}
+.pow{display:inline-flex;align-items:flex-start;gap:2px}
+.pow .base{width:5.2em}
+.pow .exp{width:3.6em;font-size:.95rem;padding:4px 6px;margin-top:-10px}
+.unit{font-weight:700;color:var(--muted)}
+.ins{border:1.5px solid var(--line);background:var(--chip);color:var(--ink);border-radius:8px;font:700 1.1rem var(--f-body);width:40px;height:40px;cursor:pointer}
+.choice{display:flex;gap:8px}
+.opt{border:2px solid var(--line);background:var(--paper);color:var(--ink);font:700 1rem var(--f-body);padding:8px 22px;border-radius:8px;cursor:pointer}
+.opt[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.field.ok .in,.field.ok .opt[aria-pressed="true"]{border-color:var(--ok)}
+.field.bad .in,.field.bad .opt[aria-pressed="true"]{border-color:var(--marker)}
+.fmsg{font-size:.92rem;margin-top:4px;color:var(--marker);min-height:0}
+.field.ok .fmsg{color:var(--ok)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.primary{background:var(--btn);color:var(--btn-fg);border:0;border-radius:10px;font:700 1rem var(--f-body);padding:12px 22px;cursor:pointer}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;font:700 1rem var(--f-body);padding:11px 18px;cursor:pointer}
+.hint{background:var(--chip);border:1.5px dashed var(--line);border-radius:8px;padding:10px 12px;font-size:.98rem}
+.stamp{position:absolute;top:10px;right:14px;font-family:var(--f-hand);font-size:3.4rem;line-height:1;transform:rotate(-8deg);pointer-events:none}
+.stamp.b{color:var(--ok)} .stamp.mm{color:var(--marker)}
+.verdict{font-weight:700;font-size:1.05rem}
+.verdict.b{color:var(--ok)} .verdict.mm{color:var(--marker)}
+.sol{border-top:2px solid var(--ink);padding-top:12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.sol h3{margin:0;font:800 1rem var(--f-display);text-transform:uppercase;letter-spacing:.06em}
+.sol p{margin:0}
+.sol .line{font-size:1.08rem;overflow-x:auto}
+.warn{background:var(--marker-soft);border-left:4px solid var(--marker);padding:8px 10px;border-radius:0 6px 6px 0}
+.tables{display:flex;gap:28px;flex-wrap:wrap}
+.dt{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:1.05rem}
+.dt td{padding:1px 8px}
+.dt td:first-child{text-align:right;border-right:2px solid var(--ink)}
+.dt caption{text-align:left;font-size:.8rem;color:var(--muted);font-weight:700}
+.progress h2,.summary h2{font:800 1.15rem var(--f-display);margin:0 0 10px}
+.progress{background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:16px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) 110px 52px;gap:10px;align-items:center;font-size:.92rem;padding:5px 0}
+.bar{height:8px;background:var(--grid);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok)}
+.bar i.low{background:var(--marker)}
+.num{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.pfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:.9rem;color:var(--muted)}
+.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;cursor:pointer;padding:4px}
+.linkbtn.danger{color:var(--marker);font-weight:700}
+.rbtn{background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:8px;font:700 .9rem var(--f-body);padding:7px 12px;cursor:pointer;margin-left:6px}
+.rbtn:disabled{opacity:.45;cursor:default}
+.rbtn.danger{background:var(--marker);border-color:var(--marker);color:var(--paper)}
+.rconf{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px;color:var(--ink);font-weight:700}
+.grade{font-family:var(--f-hand);color:var(--marker);font-size:4.4rem;line-height:1;border:3px solid var(--marker);border-radius:50%;width:140px;height:110px;display:grid;place-items:center;transform:rotate(-6deg);margin:6px 0 10px}
+.qlist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}
+.qlist li{display:flex;gap:10px;align-items:baseline}
+.qlist b{font-family:var(--f-hand);font-size:1.5rem;width:1.2em}
+@media (max-width:420px){header h1{font-size:1.65rem}.prow{grid-template-columns:minmax(0,1fr) 70px 46px}.stamp{font-size:2.8rem}}
+@media (prefers-reduced-motion:no-preference){.stamp{animation:pop .25s ease-out}@keyframes pop{from{transform:rotate(-8deg) scale(1.6);opacity:0}}}
+/* ---- Fracciones: dibujos ---- */
+:root{--c1:#4f7fd9;--c1s:#d6e3fa;--c2:#f2a33a;--on1:#ffffff;--on2:#1b2a4a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c1:#5b8cf0;--c1s:#22406f;--c2:#f0a640}}
+:root[data-theme="dark"]{--c1:#5b8cf0;--c1s:#22406f;--c2:#f0a640}
+.vz{margin:2px 0;display:flex;flex-direction:column;gap:2px}
+.vz svg{display:block;width:100%;height:auto}
+.vz text{font:700 13px var(--f-body);fill:var(--ink)}
+.vz text.t{font-size:10.5px;fill:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.vz text.w{fill:var(--on1)} .vz text.k{fill:var(--on2)}
+.vz text.hw,.vz text.hk,.vz text.hp{paint-order:stroke;stroke-width:5px;stroke-linejoin:round}.vz text.hw{fill:var(--on1);stroke:var(--c1)}.vz text.hk{fill:var(--on2);stroke:var(--c2)}.vz text.hp{stroke:var(--paper)} .vz text.sm{font-size:11.5px}
+.vz .ln{stroke:var(--ink);stroke-width:1.3;fill:none}
+.vz .dash{stroke:var(--muted);stroke-dasharray:4 4;stroke-width:1.3;fill:none}
+.vz figcaption{font-size:.8rem;color:var(--muted)}
+.vz.anim{cursor:pointer}
+@media (prefers-reduced-motion:no-preference){.vz.anim .st{opacity:0;animation:vin .6s ease-out forwards}@keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+.shade .cell{fill:var(--paper);cursor:pointer;transition:fill .12s}
+.shade .cell.on{fill:var(--c1)}
+.shade.locked{pointer-events:none}
+.shwrap{display:flex;flex-direction:column;gap:6px;width:100%}
+.shcount{font-size:.9rem;color:var(--muted);font-weight:700}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px;border:1px solid var(--ink)}
+details.cheat{background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+details.cheat summary{font:800 1rem var(--f-display);cursor:pointer}
+details.cheat ul{margin:10px 0 0;padding-left:1.1em;display:flex;flex-direction:column;gap:8px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <a class="back" href="../../../#ale/matematicas">← Matemáticas de Ale</a>
+  <header>
+    <h1>Fracciones <span>Ale</span></h1>
+    <p>Para afianzar las fracciones: verlas en dibujos, calcular la fracción de una cantidad y de otra fracción, y resolver problemas de «lo que queda». Cada ejercicio se corrige al momento y la solución se dibuja paso a paso.</p>
+  </header>
+
+  <details class="cheat">
+    <summary>Chuleta</summary>
+    <ul>
+      <li><b>Fracción de una cantidad.</b> <span class="frac"><span>3</span><span>4</span></span> de 20 = 20 : 4 · 3 = 15. Se divide entre el denominador y se multiplica por el numerador.</li>
+      <li><b>Fracción de una fracción.</b> «De» significa multiplicar: <span class="frac"><span>2</span><span>3</span></span> de <span class="frac"><span>3</span><span>4</span></span> = <span class="frac"><span>6</span><span>12</span></span> = <span class="frac"><span>1</span><span>2</span></span>.</li>
+      <li><b>«De lo que queda».</b> Primero se calcula lo que queda (1 menos lo que ya se ha gastado) y la nueva fracción se aplica a eso, no al total.</li>
+      <li><b>Del dato al total.</b> Si <span class="frac"><span>5</span><span>16</span></span> del total son 60, entonces <span class="frac"><span>1</span><span>16</span></span> es 60 : 5 = 12 y el total es 16 · 12 = 192.</li>
+      <li><b>¿Fracción o número?</b> Si preguntan «qué fracción», la respuesta es una fracción. Si preguntan «cuántos», es un número: aplica la fracción a la cantidad.</li>
+    </ul>
+  </details>
+
+  <div class="tabs" role="group" aria-label="Modo">
+    <button id="mPractice" aria-pressed="true">Practicar</button>
+    <button id="mExam" aria-pressed="false">Prueba mixta</button>
+  </div>
+
+  <div class="chips" id="chips" role="group" aria-label="Tema"></div>
+
+  <main id="card"></main>
+
+  <section class="progress" id="progress"></section>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const lcm=(a,b)=>a/gcd(a,b)*b;
+const nf=n=>n.toLocaleString('es-ES');
+const P=s=>`<p>${s}</p>`;
+const L=s=>`<p class="line">${s}</p>`;
+const warn=s=>`<p class="warn">${s}</p>`;
+function parseNum(s){s=s.replace(/[\s€%]/g,'').replace(/(km|kg|g|ha|l|litros?|páginas?|papeletas?|personas?|asientos?|alumnos?)$/i,'');if(!s)return null;
+ if(/^\d{1,3}(\.\d{3})+$/.test(s))return parseFloat(s.replace(/\./g,''));s=s.replace(',','.');if(!/^-?\d+(\.\d+)?$/.test(s))return NaN;return parseFloat(s)}
+const fr=(n,d)=>`<span class="frac"><span>${n}</span><span>${d}</span></span>`;
+const F=x=>x[1]===1?`${x[0]}`:fr(x[0],x[1]);
+const simp=x=>{const g=gcd(x[0],x[1]);return[x[0]/g,x[1]/g]};
+const mulF=(x,y)=>simp([x[0]*y[0],x[1]*y[1]]);
+const fs=x=>x[1]===1?`${x[0]}`:`${x[0]}/${x[1]}`;
+const coprime=(lo,hi,maxA)=>{let a,b;do{b=R(lo,hi);a=R(1,Math.min(b-1,maxA||99))}while(gcd(a,b)!==1);return[a,b]};
+const NAMES=['Isabel','Lucía','Hugo','Marta','Pablo','Nuria','Daniel','Elena','Rosa','Mario'];
+const PLURAL={2:'medios',3:'tercios',4:'cuartos',5:'quintos',6:'sextos',7:'séptimos',8:'octavos',9:'novenos',10:'décimos',12:'doceavos',14:'catorceavos',15:'quinceavos',16:'dieciseisavos',18:'dieciochoavos',20:'veinteavos',21:'veintiunavos',24:'veinticuatroavos'};
+
+/* pasos con fracciones */
+function sMul(x,y){const raw=[x[0]*y[0],x[1]*y[1]],r=simp(raw);return{r,h:`${F(x)} · ${F(y)} = ${fr(x[0]+'·'+y[0],x[1]+'·'+y[1])} = ${F(raw)}${r[1]!==raw[1]||r[0]!==raw[0]?' = '+F(r):''}`}}
+function sDiv(x,y){const raw=[x[0]*y[1],x[1]*y[0]],r=simp(raw);return{r,h:`${F(x)} : ${F(y)} = ${fr(x[0]+'·'+y[1],x[1]+'·'+y[0])} = ${F(raw)}${r[1]!==raw[1]||r[0]!==raw[0]?' = '+F(r):''}`}}
+function sAdd(x,y,sg){const D=lcm(x[1],y[1]),a=x[0]*D/x[1],b=y[0]*D/y[1],raw=[sg>0?a+b:a-b,D],r=simp(raw);const s=sg>0?'+':'−';
+ const mid=x[1]===y[1]?'':` = ${fr(a,D)} ${s} ${fr(b,D)}`;return{r,D,h:`${F(x)} ${s} ${F(y)}${mid} = ${F(raw)}${r[1]!==raw[1]||r[0]!==raw[0]?' = '+F(r):''}`}}
+
+/* ---------- dibujos SVG ---------- */
+const C1='var(--c1)',C1S='var(--c1s)',C2='var(--c2)',PAPER='var(--paper)';
+const T=(x,y,s,cls='',anc='middle')=>`<text x="${x}" y="${y}" text-anchor="${anc}" class="${cls}">${s}</text>`;
+function SF(x,y,n,d){const w=Math.max(String(n).length,String(d).length)*7.5+6;return`<g>${T(x,y-4,n,'sm')}<line x1="${x-w/2}" x2="${x+w/2}" y1="${y}" y2="${y}" class="ln"/>${T(x,y+13,d,'sm')}</g>`}
+function bar(x,y,w,h,n,fill,o={}){let s='';const cw=w/n;
+ for(let i=0;i<n;i++){const f=fill(i);s+=`<rect x="${(x+i*cw).toFixed(2)}" y="${y}" width="${cw.toFixed(2)}" height="${h}" ${f?`style="fill:${f}"`:''} class="${o.cell?'cell':''}" data-i="${i}" stroke="currentColor" stroke-width="1"/>`}
+ if(o.group)for(let k=o.group;k<n;k+=o.group)s+=`<line x1="${(x+k*cw).toFixed(2)}" x2="${(x+k*cw).toFixed(2)}" y1="${y}" y2="${y+h}" class="ln" style="stroke-width:2.6" pointer-events="none"/>`;
+ return s+`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="ln" style="stroke-width:2" pointer-events="none"/>`}
+function grid(x,y,sz,rows,cols,fill,o={}){let s='';for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const i=r*cols+c,f=fill(i);s+=`<rect x="${x+c*sz}" y="${y+r*sz}" width="${sz}" height="${sz}" ${f?`style="fill:${f}"`:''} class="${o.cell?'cell':''}" data-i="${i}" stroke="currentColor" stroke-width="1"/>`}
+ return s+`<rect x="${x}" y="${y}" width="${cols*sz}" height="${rows*sz}" class="ln" style="stroke-width:2" pointer-events="none"/>`}
+function pie(cx,cy,r,n,on){let s='';for(let i=0;i<n;i++){const a0=-Math.PI/2+2*Math.PI*i/n,a1=a0+2*Math.PI/n;
+ s+=`<path d="M${cx} ${cy}L${(cx+r*Math.cos(a0)).toFixed(1)} ${(cy+r*Math.sin(a0)).toFixed(1)}A${r} ${r} 0 0 1 ${(cx+r*Math.cos(a1)).toFixed(1)} ${(cy+r*Math.sin(a1)).toFixed(1)}Z" style="fill:${on.has(i)?C1:PAPER}" stroke="currentColor" stroke-width="1.5"/>`}return s}
+const brk=(x1,x2,y,dn)=>`<path d="M${x1} ${y+(dn?-6:6)}V${y}H${x2}V${y+(dn?-6:6)}" class="ln"/>`;
+const STG=(s,d)=>`<g class="st" style="animation-delay:${d}s">${s}</g>`;
+function FIG(w,h,inner,label,anim){return`<figure class="vz${anim?' anim':''}" style="max-width:${Math.round(w*1.2)}px;color:var(--ink)"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${inner}</svg>${anim?'<figcaption>Toca el dibujo para verlo otra vez.</figcaption>':''}</figure>`}
+const fits=(txt,w)=>txt&&String(txt).length*7.2+8<=w;
+const legend=it=>`<div class="legend">${it.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>`;
+
+/* barra en tres pisos: el total, la parte sobre la que se aplica la 2.ª fracción y todo junto */
+function chainFig(o){const{a,b,c,d,mode}=o;const W=340,X=10;
+ const xa=X+W*a/b, r0=mode==='rest'?xa:X, r1=mode==='rest'?X+W:xa, RW=r1-r0, xc=r0+RW*c/d;
+ let g1=T(X,13,o.t1,'t','start')+bar(X,20,W,30,b,i=>i<a?C1:PAPER);
+ if(fits(o.n1,xa-X))g1+=T((X+xa)/2,40,o.n1,'hw');if(fits(o.n0,X+W-xa))g1+=T((xa+X+W)/2,40,o.n0,'hp');
+ g1+=SF((X+xa)/2,69,a,b)+SF((xa+X+W)/2,69,b-a,b);
+ let g2=`<line x1="${r0}" x2="${r0}" y1="50" y2="118" class="dash"/><line x1="${r1}" x2="${r1}" y1="50" y2="118" class="dash"/>`+T(r0+4,111,o.t2,'t','start')+bar(r0,118,RW,30,d,i=>i<c?C2:PAPER);
+ if(fits(o.n2,xc-r0))g2+=T((r0+xc)/2,138,o.n2,'hk');if(fits(o.n3,r1-xc))g2+=T((xc+r1)/2,138,o.n3,'hp');
+ g2+=SF((r0+xc)/2,167,c,d)+SF((xc+r1)/2,167,d-c,d);
+ const N=b*d;let g3=T(X,210,o.t3,'t','start');let segs;
+ if(mode==='rest'){const A=a*d,H=c*(b-a);segs=[[A,C1],[H,C2],[N-A-H,PAPER]];g3+=bar(X,216,W,30,N<=48?N:1,N<=48?(i=>i<A?C1:i<A+H?C2:PAPER):(()=>PAPER))}
+ else{const H=a*c;segs=[[H,C2],[N-H,PAPER]];g3+=bar(X,216,W,30,N<=48?N:1,N<=48?(i=>i<H?C2:PAPER):(()=>PAPER))}
+ if(N>48){let x=X;segs.forEach(([k,col])=>{const w=W*k/N;g3+=`<rect x="${x}" y="216" width="${w}" height="30" style="fill:${col}" class="ln"/>`;x+=w})}
+ let x=X;segs.forEach(([k])=>{const w=W*k/N;const f=N<=48?[k,N]:simp([k,N]);if(k)g3+=SF(x+w/2,265,f[0],f[1]);x+=w});
+ return FIG(360,286,STG(g1,0)+STG(g2,1)+STG(g3,2.1),'Barra dividida en tres pisos',true)}
+
+/* modelo de área: a/b de c/d */
+function areaFig(a,b,c,d,anim=true){const X=60,Y=46,W=270,H=168,cw=W/d,rh=H/b;
+ let g1='';for(let i=0;i<d;i++)g1+=`<rect x="${X+i*cw}" y="${Y}" width="${cw}" height="${H}" style="fill:${i<c?C1S:PAPER}" stroke="currentColor" stroke-width="1"/>`;
+ g1+=`<rect x="${X}" y="${Y}" width="${W}" height="${H}" class="ln" style="stroke-width:2"/>`+brk(X,X+c*cw,Y-8,false)+SF(X+c*cw/2,22,c,d);
+ let g2='';for(let j=0;j<a;j++)for(let i=0;i<c;i++)g2+=`<rect x="${X+i*cw}" y="${Y+j*rh}" width="${cw}" height="${rh}" style="fill:${C2}"/>`;
+ for(let j=1;j<b;j++)g2+=`<line x1="${X}" x2="${X+W}" y1="${Y+j*rh}" y2="${Y+j*rh}" stroke="currentColor" stroke-width="1"/>`;
+ for(let i=1;i<d;i++)g2+=`<line x1="${X+i*cw}" x2="${X+i*cw}" y1="${Y}" y2="${Y+H}" stroke="currentColor" stroke-width="1"/>`;
+ g2+=`<rect x="${X}" y="${Y}" width="${W}" height="${H}" class="ln" style="stroke-width:2"/><path d="M${X-8} ${Y}H${X-14}V${Y+a*rh}H${X-8}" class="ln"/>`+SF(X-34,Y+a*rh/2+4,a,b);
+ const g3=T(X+W/2,Y+H+24,`${a*c} cuadros naranjas de ${b*d} en total`);
+ return FIG(340,Y+H+34,anim?STG(g1,0)+STG(g2,1)+STG(g3,2):g1+g2+g3,'Rectángulo dividido en filas y columnas',anim)}
+
+/* barra con una cantidad: a/b de N */
+function qtyFig(a,b,N,mode){const X=10,W=340,sw=W/b,u=N/b,xa=X+a*sw;
+ let g1=brk(X,X+W,30,false)+T(X+W/2,22,mode==='inv'?'total: ?':`total: ${nf(N)}`)+bar(X,40,W,34,b,i=>i<a?C1:PAPER);
+ let g2='';for(let i=0;i<b;i++)if(fits(nf(u),sw))g2+=T(X+(i+.5)*sw,62,nf(u),i<a?'w':'');
+ let gB=brk(X,xa,86,true)+T((X+xa)/2,104,mode==='inv'?`${nf(u*a)} (${fs([a,b])})`:mode==='rest'?`gastado: ${nf(u*a)}`:`${fs([a,b])} de ${nf(N)} = ${nf(u*a)}`);
+ if(mode==='rest'&&b-a>0)gB+=brk(xa,X+W,86,true)+T((xa+X+W)/2,104,`queda: ${nf(u*(b-a))}`);
+ if(mode==='inv'){const top=brk(X,X+W,30,false)+`<rect x="${X+W/2-60}" y="10" width="120" height="17" style="fill:var(--paper)"/>`+T(X+W/2,22,`total: ${b} · ${nf(u)} = ${nf(N)}`);
+  return FIG(360,112,STG(bar(X,40,W,34,b,i=>i<a?C1:PAPER)+brk(X,xa,86,true)+T((X+xa)/2,104,`${nf(u*a)} = ${fs([a,b])}`),0)+STG(g2,1)+STG(top,2),'Barra con la parte conocida',true)}
+ return FIG(360,112,STG(g1,0)+STG(g2,1)+STG(gB,2),'Barra dividida en partes iguales',true)}
+
+/* ---------- generadores ---------- */
+const TOPICS={ver:'Ver fracciones',cant:'Fracción de una cantidad',frde:'Fracción de una fracción',queda:'Problemas de «lo que queda»',ops:'Operaciones'};
+
+const G={
+/* ---------- VER ---------- */
+verFig:{t:'ver',f(){const ty=pick(['pie','bar','grid']);let n,k,fig;
+ if(ty==='pie'){n=pick([3,4,5,6,8,10,12]);k=R(1,n-1);const s0=R(0,n-1),on=new Set();for(let i=0;i<k;i++)on.add((s0+i)%n);fig=FIG(240,170,pie(120,85,76,n,on),'Círculo dividido en partes iguales')}
+ else if(ty==='bar'){n=pick([4,5,6,7,8,9,10,12]);k=R(1,n-1);fig=FIG(360,60,bar(10,12,340,36,n,i=>i<k?C1:PAPER),'Barra dividida en partes iguales')}
+ else{const[r,c]=pick([[2,3],[2,4],[3,3],[3,4],[2,5],[4,4],[3,5],[4,5]]);n=r*c;k=R(1,n-1);const on=new Set(shuffle([...Array(n).keys()]).slice(0,k));fig=FIG(c*40+20,r*40+20,grid(10,10,40,r,c,i=>on.has(i)?C1:PAPER),'Cuadrícula con cuadros coloreados')}
+ const sm=simp([k,n]);
+ return{prompt:P('¿Qué fracción de la figura está coloreada?')+fig,fields:[{label:'Fracción (escríbela así: 3/4)',kind:'fraction',ans:sm,anyEq:true}],
+ hint:'Cuenta en cuántas partes iguales está dividida la figura (es el denominador) y cuántas están coloreadas (el numerador).',
+ sol:P(`La figura tiene <b>${n}</b> partes iguales y hay <b>${k}</b> coloreadas.`)+L(`${fr(k,n)}${sm[1]!==n?` = ${F(sm)}`:''}`)+(sm[1]!==n?P(`Se puede simplificar dividiendo arriba y abajo entre ${gcd(k,n)}. Las dos fracciones son correctas.`):'')}}},
+verShade:{t:'ver',f(){let a,b,m;do{[a,b]=coprime(2,6);m=R(2,4)}while(b*m>24);const n=b*m,cols=n<=12?n:n/2;
+ return{prompt:P(`Colorea ${F([a,b])} de esta figura.`)+P('Toca los cuadros para colorearlos. Si tocas otra vez, se borran.'),
+ fields:[{label:'Figura',kind:'shade',n,cols,ans:a*m,trap:x=>x===a?`Has coloreado ${a} cuadros, pero la figura no tiene ${b} partes: tiene ${n}.`:null}],
+ hint:`Divide los ${n} cuadros en ${b} grupos iguales. ¿Cuántos cuadros tiene cada grupo?`,
+ sol:P(`La figura tiene ${n} cuadros. Repartidos en ${b} partes iguales, cada parte tiene ${n} : ${b} = <b>${m}</b> cuadros.`)+P(`${F([a,b])} son ${a} de esas partes: ${a} · ${m} = <b>${a*m} cuadros</b>.`)+L(`${fr(a,b)} = ${fr(a*m,n)}`)+
+ FIG(360,60,STG(bar(10,12,340,36,n,i=>i<a*m?C1:PAPER,{group:m}),0),'Barra con la fracción coloreada',true)+warn('Da igual qué cuadros colorees: lo que cuenta es cuántos.')}}},
+verEquiv:{t:'ver',f(){let a,b,k;do{[a,b]=coprime(2,6);k=R(2,4)}while(b*k>24||!PLURAL[b*k]);const n=b*k;
+ const top=T(10,12,'arriba','t','start')+bar(10,18,340,30,b,i=>i<a?C1:PAPER),bot=sh=>T(10,72,'abajo','t','start')+bar(10,78,340,30,n,i=>sh&&i<a*k?C1:PAPER,{group:k});
+ return{prompt:P(`En la barra de arriba están coloreados ${F([a,b])}. La de abajo, del mismo tamaño, está dividida en ${n} partes.`)+P(`¿Cuántos ${PLURAL[n]} hay que colorear abajo para tener la misma cantidad?`)+FIG(360,116,top+bot(false),'Dos barras'),
+ fields:[{label:`Número de ${PLURAL[n]}`,kind:'number',ans:a*k}],
+ hint:`Cada ${['','','medio','tercio','cuarto','quinto','sexto'][b]} de arriba se corresponde con ${k} partes de abajo.`,
+ sol:L(`${fr(a,b)} = ${fr(a+' · '+k,b+' · '+k)} = ${fr(a*k,n)}`)+FIG(360,116,STG(top,0)+STG(bot(true),1),'Dos barras con la misma parte coloreada',true)+P('Si se multiplican el numerador y el denominador por el mismo número, sale una fracción <b>equivalente</b>: el trozo coloreado mide lo mismo, solo está partido en más trozos.')}}},
+verCompare:{t:'ver',f(){let x,y,D;do{x=coprime(2,10);if(Math.random()<.15){const k=R(2,3);y=[x[0]*k,x[1]*k]}else y=coprime(2,10);D=lcm(x[1],y[1])}while((x[0]===y[0]&&x[1]===y[1])||D>40||y[1]>24);
+ const vx=x[0]*D/x[1],vy=y[0]*D/y[1],ans=vx===vy?'Son iguales':vx>vy?fs(x):fs(y);
+ const fig=FIG(360,104,STG(SF(22,34,x[0],x[1])+bar(50,16,300,30,D,i=>i<vx?C1:PAPER,{group:D/x[1]}),0)+STG(SF(22,82,y[0],y[1])+bar(50,64,300,30,D,i=>i<vy?C2:PAPER,{group:D/y[1]}),.9),'Dos barras para comparar',true);
+ return{prompt:P('¿Qué fracción es mayor?')+P(`<span class="m">${F(x)} &nbsp; o &nbsp; ${F(y)}</span>`),fields:[{label:'La mayor es',kind:'choice',opts:[fs(x),fs(y),'Son iguales'],ans}],
+ hint:'Pásalas al mismo denominador (el m.c.m. de los denominadores) y compara los numeradores.',
+ sol:P(`Mismo denominador, m.c.m.(${x[1]}, ${y[1]}) = ${D}:`)+L(`${F(x)} = ${fr(vx,D)} &nbsp;&nbsp;&nbsp; ${F(y)} = ${fr(vy,D)}`)+P(vx===vy?'Tienen el mismo numerador: <b>son iguales</b>.':`${vx>vy?vx:vy} es mayor que ${vx>vy?vy:vx}, así que la mayor es <b>${ans}</b>.`)+fig}}},
+
+/* ---------- FRACCIÓN DE UNA CANTIDAD ---------- */
+cantOf:{t:'cant',f(){const[a,b]=coprime(2,10);const u=R(3,b>6?60:120),N=b*u,res=a*u,nm=pick(NAMES);
+ const ctx=pick([[`En un colegio hay ${nf(N)} alumnos y ${F([a,b])} de ellos van en autobús.`,'¿Cuántos alumnos van en autobús?','alumnos'],[`Un depósito de ${nf(N)} litros está lleno en sus ${F([a,b])}.`,'¿Cuántos litros de agua tiene?','litros'],[`${nm} tiene que leer un libro de ${nf(N)} páginas y ya ha leído ${F([a,b])}.`,'¿Cuántas páginas ha leído?','páginas'],[`En un concierto hay ${nf(N)} personas y ${F([a,b])} llevan camiseta del grupo.`,'¿Cuántas personas llevan la camiseta?','personas']]);
+ return{prompt:P(ctx[0])+P(ctx[1]),fields:[{label:'Respuesta',kind:'number',ans:res,unit:ctx[2]}],hint:'Divide entre el denominador y multiplica por el numerador.',
+ sol:L(`${fr(a,b)} de ${nf(N)} = ${nf(N)} : ${b} · ${a} = ${nf(u)} · ${a} = <b>${nf(res)}</b>`)+P(`Se reparte el total en ${b} partes iguales (${nf(u)} en cada una) y se toman ${a}.`)+qtyFig(a,b,N,'of')}}},
+cantInverse:{t:'cant',f(){const[a,b]=coprime(3,10);const u=R(3,b>6?50:90),M=a*u,N=b*u,nm=pick(NAMES);
+ const ctx=pick([[`${nm} ha leído ${nf(M)} páginas, que son ${F([a,b])} del libro.`,'¿Cuántas páginas tiene el libro?','páginas'],[`En un colegio, ${nf(M)} alumnos van andando. Son ${F([a,b])} del total.`,'¿Cuántos alumnos tiene el colegio?','alumnos'],[`Un depósito tiene ${nf(M)} litros de agua y está lleno en sus ${F([a,b])}.`,'¿Cuántos litros caben en el depósito?','litros'],[`${nm} ya ha ahorrado ${nf(M)} €, que son ${F([a,b])} de lo que cuesta una bici.`,'¿Cuánto cuesta la bici?','€']]);
+ return{prompt:P(ctx[0])+P(ctx[1]),fields:[{label:'Respuesta',kind:'number',ans:N,unit:ctx[2],trap:x=>x<M?`El total tiene que ser mayor que ${nf(M)}, que es solo una parte.`:(Math.abs(x-M*a/b)<.01?'Has multiplicado por la fracción. Aquí conoces la parte y buscas el total.':null)}],
+ hint:`Si ${a} partes son ${nf(M)}, ¿cuánto vale una parte? El total son ${b} partes.`,
+ sol:P(`${F([a,b])} del total son ${nf(M)}. Es decir, ${a} partes de ${b}.`)+L(`Una parte (${fr(1,b)}): ${nf(M)} : ${a} = ${nf(u)}`)+L(`El total (${fr(b,b)}): ${nf(u)} · ${b} = <b>${nf(N)}</b>`)+qtyFig(a,b,N,'inv')+P(`Comprobación: ${fr(a,b)} de ${nf(N)} = ${nf(N)} : ${b} · ${a} = ${nf(M)} ✓`)+warn('Si te dan una parte y piden el total: divide entre el numerador y multiplica por el denominador.')}}},
+cantRest:{t:'cant',f(){const[a,b]=coprime(3,10);const u=R(2,b>6?30:60),N=b*u,g=a*u,q=N-g,nm=pick(NAMES);
+ const ctx=pick([[`${nm} tiene ${nf(N)} € y se gasta ${F([a,b])} en un regalo.`,'¿Cuánto dinero le queda?','€'],[`Un depósito de ${nf(N)} litros está lleno. Se gastan ${F([a,b])} de su capacidad.`,'¿Cuántos litros quedan?','litros'],[`Una ruta tiene ${nf(N)} km. ${nm} ya ha recorrido ${F([a,b])}.`,'¿Cuántos kilómetros le faltan?','km']]);
+ return{prompt:P(ctx[0])+P(ctx[1]),fields:[{label:'Respuesta',kind:'number',ans:q,unit:ctx[2],trap:x=>x===g?`${nf(g)} es lo que se ha gastado o recorrido. Te preguntan lo que queda.`:null}],
+ hint:'Calcula lo gastado y réstalo del total. O piensa qué fracción queda.',
+ sol:L(`Gastado: ${fr(a,b)} de ${nf(N)} = ${nf(N)} : ${b} · ${a} = ${nf(g)}`)+L(`Queda: ${nf(N)} − ${nf(g)} = <b>${nf(q)}</b>`)+P(`Otra forma: si se gastan ${F([a,b])}, queda ${fr(b-a,b)}, y ${fr(b-a,b)} de ${nf(N)} = ${nf(u)} · ${b-a} = ${nf(q)}.`)+qtyFig(a,b,N,'rest')}}},
+
+/* ---------- FRACCIÓN DE UNA FRACCIÓN ---------- */
+frdeCalc:{t:'frde',f(){const x=coprime(2,6),y=coprime(2,8);const m=sMul(x,y);
+ return{prompt:P('Calcula y escribe la fracción irreducible:')+`<span class="m">${F(x)} de ${F(y)}</span>`,fields:[{label:'Resultado (así: 3/4)',kind:'fraction',ans:m.r}],
+ hint:'«De» entre fracciones quiere decir multiplicar: numerador por numerador y denominador por denominador.',
+ sol:P('«De» entre fracciones significa <b>multiplicar</b>.')+L(m.h)+P(`En el dibujo, la zona azul es ${F(y)} del rectángulo. De ella, la naranja es ${F(x)}.`)+areaFig(x[0],x[1],y[0],y[1])}}},
+frdeArea:{t:'frde',f(){const x=coprime(2,5),y=coprime(2,6);const r=mulF(x,y);
+ return{prompt:P(`En el dibujo, la zona azul es ${F(y)} del rectángulo y la zona naranja es ${F(x)} de la zona azul.`)+P('¿Qué fracción de todo el rectángulo es la zona naranja? Escribe la fracción irreducible.')+areaFig(x[0],x[1],y[0],y[1],false),
+ fields:[{label:'Fracción (así: 3/4)',kind:'fraction',ans:r,trapF:(n,d)=>(n*x[1]===d*x[0])?`Esa es la fracción de la zona azul. Te piden la fracción de todo el rectángulo.`:null}],
+ hint:'Cuenta los cuadros naranjas y los cuadros de todo el rectángulo. O multiplica las dos fracciones.',
+ sol:P(`El rectángulo tiene ${y[1]} · ${x[1]} = ${x[1]*y[1]} cuadros y hay ${x[0]} · ${y[0]} = ${x[0]*y[0]} naranjas.`)+L(sMul(x,y).h)+P('Contar cuadros y multiplicar las fracciones da lo mismo: por eso «fracción de una fracción» es una multiplicación.')}}},
+frdeStory:{t:'frde',f(){const x=coprime(2,6),y=coprime(2,6);const r=mulF(y,x),nm=pick(NAMES);
+ const ctx=pick([[`Tienes ahorrado ${F(x)} de lo que cuesta un regalo. Si gastas en otra cosa ${F(y)} de lo que tienes ahorrado,`,'¿qué fracción del coste del regalo te has gastado?'],[`${F(x)} de los alumnos de un instituto hacen deporte y, de estos, ${F(y)} juegan al baloncesto.`,'¿Qué fracción de los alumnos del instituto juega al baloncesto?'],[`${F(x)} de una tarta es de chocolate. ${nm} se come ${F(y)} de la parte de chocolate.`,'¿Qué fracción de la tarta se ha comido?'],[`${F(x)} de un huerto tiene tomates y ${F(y)} de esa zona tiene riego automático.`,'¿Qué fracción del huerto tiene tomates con riego automático?']]);
+ return{prompt:P(ctx[0]+' '+ctx[1])+P('Escribe la fracción irreducible.'),fields:[{label:'Fracción (así: 3/4)',kind:'fraction',ans:r,trapF:(n,d)=>(n*y[1]===d*y[0])?`Esa es la fracción de la parte, no del total. Calcula ${fs(y)} de ${fs(x)}.`:null}],
+ hint:`Es «${fs(y)} de ${fs(x)}»: multiplica las dos fracciones.`,
+ sol:P(`Hay que calcular ${F(y)} de ${F(x)}, es decir, multiplicar:`)+L(sMul(y,x).h)+areaFig(y[0],y[1],x[0],x[1])}}},
+
+/* ---------- PROBLEMAS DE LO QUE QUEDA ---------- */
+queda:{t:'queda',f(){let a,b,c,d,ok;
+ do{[a,b]=coprime(2,12);[c,d]=coprime(2,15);const W=340,rest=W*(b-a)/b;ok=(b-a)*3>=b&&W*a/b>=34&&rest*c/d>=34&&rest*(d-c)/d>=34&&d!==13&&d!==14}while(!ok);
+ const p=[a,b],q=[c,d],rem=[b-a,b],hoy=mulF(q,rem),fin=mulF([d-c,d],rem),M=[simp(p)[1],hoy[1],fin[1]].reduce(lcm);
+ const nm=pick(NAMES);
+ const C=pick([
+  {txt:`${nm} leyó ayer ${F(p)} de un libro y hoy ha leído ${F(q)} de lo que le quedaba.`,n:['ayer','hoy','queda'],t:'lo que quedaba',u:'páginas',
+   q1:'¿Qué fracción del libro ha leído hoy?',q2:'¿Qué fracción del libro le queda por leer?',q3:H=>`Si hoy ha leído ${nf(H)} páginas, ¿cuántas páginas tiene el libro?`,q4:N=>`Si el libro tiene ${nf(N)} páginas, ¿cuántas le quedan por leer?`,q5:Q=>`Si le quedan ${nf(Q)} páginas por leer, ¿cuántas tiene el libro?`},
+  {txt:`Un grupo de amigos vendió ayer ${F(p)} de las papeletas de una rifa. Hoy han vendido ${F(q)} de las que quedaban.`,n:['ayer','hoy','sin vender'],t:'las que quedaban',u:'papeletas',
+   q1:'¿Qué fracción del total de papeletas han vendido hoy?',q2:'¿Qué fracción de las papeletas queda sin vender?',q3:H=>`Si hoy han vendido ${nf(H)} papeletas, ¿cuántas tenían en total?`,q4:N=>`Si tenían ${nf(N)} papeletas, ¿cuántas quedan sin vender?`,q5:Q=>`Si quedan ${nf(Q)} papeletas sin vender, ¿cuántas tenían en total?`},
+  {txt:`En un terreno, ${F(p)} de la superficie está sembrada de maíz y ${F(q)} de la que queda, de girasoles.`,n:['maíz','girasol','libre'],t:'la que queda',u:'ha',
+   q1:'¿Qué fracción del terreno está sembrada de girasoles?',q2:'¿Qué fracción del terreno queda sin sembrar?',q3:H=>`Si hay ${nf(H)} hectáreas de girasoles, ¿cuál es la superficie total del terreno?`,q4:N=>`Si el terreno mide ${nf(N)} hectáreas, ¿cuántas quedan sin sembrar?`,q5:Q=>`Si quedan ${nf(Q)} hectáreas sin sembrar, ¿cuánto mide el terreno?`},
+  {txt:`${nm} gasta ${F(p)} de su paga en el cine y ${F(q)} de lo que le queda en un libro.`,n:['cine','libro','queda'],t:'lo que le queda',u:'€',
+   q1:'¿Qué fracción de la paga gasta en el libro?',q2:'¿Qué fracción de la paga le queda?',q3:H=>`Si el libro le ha costado ${nf(H)} €, ¿de cuánto era la paga?`,q4:N=>`Si la paga es de ${nf(N)} €, ¿cuánto dinero le queda al final?`,q5:Q=>`Si al final le quedan ${nf(Q)} €, ¿de cuánto era la paga?`},
+  {txt:`De un depósito lleno se gasta por la mañana ${F(p)} del agua y por la tarde ${F(q)} de lo que quedaba.`,n:['mañana','tarde','queda'],t:'lo que quedaba',u:'litros',
+   q1:'¿Qué fracción del depósito se gasta por la tarde?',q2:'¿Qué fracción del depósito sigue con agua al final del día?',q3:H=>`Si por la tarde se gastan ${nf(H)} litros, ¿cuántos litros caben en el depósito?`,q4:N=>`Si en el depósito caben ${nf(N)} litros, ¿cuántos quedan al final del día?`,q5:Q=>`Si al final del día quedan ${nf(Q)} litros, ¿cuántos caben en el depósito?`},
+  {txt:`En una ruta de tres días, el primer día se recorre ${F(p)} del camino y el segundo, ${F(q)} de lo que faltaba.`,n:['día 1','día 2','día 3'],t:'lo que faltaba',u:'km',
+   q1:'¿Qué fracción del camino se recorre el segundo día?',q2:'¿Qué fracción del camino queda para el tercer día?',q3:H=>`Si el segundo día se recorren ${nf(H)} km, ¿cuántos km tiene la ruta?`,q4:N=>`Si la ruta tiene ${nf(N)} km, ¿cuántos km quedan para el tercer día?`,q5:Q=>`Si para el tercer día quedan ${nf(Q)} km, ¿cuántos km tiene la ruta?`}]);
+ const fig=chainFig({a,b,c,d,mode:'rest',n1:C.n[0],n0:'',n2:C.n[1],n3:C.n[2],t1:'el total',t2:C.t,t3:'todo junto'})+legend([[C1,C.n[0]],[C2,C.n[1]],[PAPER,C.n[2]]]);
+ const s1=L(`Después de «${C.n[0]}» queda: 1 − ${F(p)} = ${fr(b-a,b)}`)+L(`«${C.n[1]}»: ${F(q)} de ${fr(b-a,b)} = ${sMul(q,rem).h}`);
+ const s2=L(`Al final queda ${fr(d-c,d)} de ${fr(b-a,b)}: ${sMul([d-c,d],rem).h}`);
+ const v=R(1,5);let k,N,fields,sol,qq;
+ const pickN=lim=>{const ks=[];for(let i=1;i*M<=lim;i++)if(i*M>=30)ks.push(i);return ks.length?pick(ks)*M:M};
+ if(v===1){qq=C.q1;fields=[{label:'Fracción (así: 3/4)',kind:'fraction',ans:hoy,trapF:(n,dd)=>n*d===dd*c?`${fs(q)} es la fracción de ${C.t}, no del total. Calcula ${fs(q)} de ${fs(rem)}.`:null}];sol=s1}
+ else if(v===2){const wrong=simp([b*d-a*d-c*b,b*d]);qq=C.q2;fields=[{label:'Fracción (así: 3/4)',kind:'fraction',ans:fin,trapF:(n,dd)=>wrong[0]>0&&n*wrong[1]===dd*wrong[0]?`Has restado ${fs(q)} al total, pero ${fs(q)} es de ${C.t}, no del total.`:null}];sol=s1+s2+P(`Comprobación: ${F(simp(p))} + ${F(hoy)} + ${F(fin)} = 1 ✓`)}
+ else{N=pickN(v===4?2400:3000);const H=N*hoy[0]/hoy[1],Q=N*fin[0]/fin[1],ayer=N*a/b,R0=N-ayer;
+  const frac=s=>/\//.test(s)?'Te preguntan cuántos, así que la respuesta es un número, no una fracción. Usa la fracción para calcular la cantidad.':null;
+  if(v===3){qq=C.q3(H);fields=[{label:'Respuesta',kind:'number',ans:N,unit:C.u,fracmsg:true,trap:x=>x===R0&&R0!==N?`${nf(R0)} es ${C.t} después de «${C.n[0]}», no el total.`:x<H?`El total tiene que ser mayor que ${nf(H)}.`:null}];
+   sol=s1+P(`Así que ${F(hoy)} del total son ${nf(H)} ${C.u}.`)+L(`${fr(1,hoy[1])} del total: ${nf(H)} : ${hoy[0]} = ${nf(N/hoy[1])}`)+L(`Total: ${nf(N/hoy[1])} · ${hoy[1]} = <b>${nf(N)} ${C.u}</b>`)}
+  else if(v===4){qq=C.q4(N);fields=[{label:'Respuesta',kind:'number',ans:Q,unit:C.u,fracmsg:true,trap:x=>x===H?`${nf(H)} es lo de «${C.n[1]}». Te preguntan lo que queda al final.`:x===R0?`${nf(R0)} es lo que quedaba después de «${C.n[0]}». Falta quitar lo de «${C.n[1]}».`:null}];
+   sol=L(`«${C.n[0]}»: ${F(p)} de ${nf(N)} = ${nf(N)} : ${b} · ${a} = ${nf(ayer)}. Quedan ${nf(N)} − ${nf(ayer)} = ${nf(R0)}`)+L(`«${C.n[1]}»: ${F(q)} de ${nf(R0)} = ${nf(R0)} : ${d} · ${c} = ${nf(H)}`)+L(`Al final: ${nf(R0)} − ${nf(H)} = <b>${nf(Q)} ${C.u}</b>`)+P(`Con fracciones: queda ${F(fin)} del total, y ${F(fin)} de ${nf(N)} = ${nf(Q)} ✓`)}
+  else{qq=C.q5(Q);fields=[{label:'Respuesta',kind:'number',ans:N,unit:C.u,fracmsg:true,trap:x=>x===R0?`${nf(R0)} es ${C.t} después de «${C.n[0]}», no el total.`:x<Q?`El total tiene que ser mayor que ${nf(Q)}.`:null}];
+   sol=s1+s2+P(`Así que ${F(fin)} del total son ${nf(Q)} ${C.u}.`)+L(`${fr(1,fin[1])} del total: ${nf(Q)} : ${fin[0]} = ${nf(N/fin[1])}`)+L(`Total: ${nf(N/fin[1])} · ${fin[1]} = <b>${nf(N)} ${C.u}</b>`)}}
+ return{prompt:P(C.txt)+P(qq),fields,hint:`«${fs(q)} de ${C.t}» no es ${fs(q)} del total. Calcula primero qué fracción queda después de «${C.n[0]}».`,
+ sol:sol+fig+warn(`«${fs(q)} de ${C.t}» quiere decir que ${fs(q)} se aplica a lo que queda (${fs(rem)}), no al total: se multiplica.`)}}},
+quedaParte:{t:'queda',f(){let a,b,c,d,ok;do{[a,b]=coprime(2,12);[c,d]=coprime(2,12);const W=340,pw=W*a/b;ok=pw>=110&&pw*c/d>=34&&pw*(d-c)/d>=34&&W-pw>=40}while(!ok);
+ const p=[a,b],q=[c,d],part=mulF(q,p),M=[b,part[1]].reduce(lcm),nm=pick(NAMES);
+ let N;{const ks=[];for(let i=1;i*M<=1500;i++)if(i*M>=60)ks.push(i);N=(ks.length?pick(ks):1)*M}
+ const first=N*a/b,sec=N*part[0]/part[1];
+ const C=pick([
+  {txt:`A una función de teatro fueron ${F(p)} del aforo. A la siguiente función fueron ${F(q)} de los espectadores de la primera. El aforo es de ${nf(N)} personas.`,n:['1.ª función','2.ª','no fue'],t:'los de la 1.ª',q:'¿Cuántos asientos quedaron libres en la segunda función?',ans:N-sec,u:'asientos',other:sec,om:`${nf(sec)} son los espectadores de la segunda función. Te preguntan los asientos libres.`,
+   sol:L(`1.ª función: ${F(p)} de ${nf(N)} = ${nf(N)} : ${b} · ${a} = ${nf(first)}`)+L(`2.ª función: ${F(q)} de ${nf(first)} = ${nf(first)} : ${d} · ${c} = ${nf(sec)}`)+L(`Libres: ${nf(N)} − ${nf(sec)} = <b>${nf(N-sec)}</b>`)},
+  {txt:`En un instituto de ${nf(N)} alumnos, ${F(p)} hacen deporte por las tardes y, de estos, ${F(q)} juegan al voleibol.`,n:['deporte','vóley','otros'],t:'los que hacen deporte',q:'¿Cuántos alumnos juegan al voleibol?',ans:sec,u:'alumnos',other:first,om:`${nf(first)} son todos los que hacen deporte. Te preguntan solo por los de voleibol.`,
+   sol:L(`Hacen deporte: ${F(p)} de ${nf(N)} = ${nf(N)} : ${b} · ${a} = ${nf(first)}`)+L(`Voleibol: ${F(q)} de ${nf(first)} = ${nf(first)} : ${d} · ${c} = <b>${nf(sec)}</b>`)},
+  {txt:`Un autobús con ${nf(N)} plazas va ocupado en sus ${F(p)}. En la primera parada se bajan ${F(q)} de los viajeros y no sube nadie.`,n:['ocupado','se bajan','libre'],t:'los viajeros',q:'¿Cuántos viajeros se han bajado?',ans:sec,u:'viajeros',other:first,om:`${nf(first)} son todos los viajeros que iban. Se bajan solo ${fs(q)} de ellos.`,
+   sol:L(`Viajeros: ${F(p)} de ${nf(N)} = ${nf(N)} : ${b} · ${a} = ${nf(first)}`)+L(`Se bajan: ${F(q)} de ${nf(first)} = ${nf(first)} : ${d} · ${c} = <b>${nf(sec)}</b>`)}]);
+ const fig=chainFig({a,b,c,d,mode:'part',n1:C.n[0],n0:'',n2:C.n[1],n3:'',t1:'el total',t2:C.t,t3:'sobre el total'});
+ return{prompt:P(C.txt)+P(C.q),fields:[{label:'Respuesta',kind:'number',ans:C.ans,unit:C.u,fracmsg:true,trap:x=>x===C.other?C.om:null}],
+ hint:`Aquí la segunda fracción no es «de lo que queda», sino de ${C.t}. Calcula primero cuántos son.`,
+ sol:C.sol+P(`Con fracciones: ${F(q)} de ${F(p)} = ${sMul(q,p).h} del total, y ${F(part)} de ${nf(N)} = ${nf(sec)}.`)+fig+warn(`Lee bien de qué es cada fracción: «${fs(q)} de ${C.t}» se aplica a ${C.t}, no al total.`)}}},
+
+/* ---------- OPERACIONES ---------- */
+opsAdd:{t:'ops',f(){let x=coprime(2,10),y=coprime(2,10),sg=Math.random()<.5?1:-1;if(sg<0&&x[0]*y[1]<x[1]*y[0])[x,y]=[y,x];if(sg<0&&x[0]*y[1]===x[1]*y[0])sg=1;const s=sAdd(x,y,sg);
+ return{prompt:P('Calcula y simplifica el resultado:')+`<span class="m">${F(x)} ${sg>0?'+':'−'} ${F(y)}</span>`,fields:[{label:'Resultado (así: 3/4)',kind:'fraction',ans:s.r,trapF:(n,d)=>(sg>0&&n===x[0]+y[0]&&d===x[1]+y[1])?'Has sumado numeradores y denominadores. Primero hay que poner el mismo denominador.':null}],
+ hint:'Busca un denominador común (el m.c.m. de los denominadores) y transforma las dos fracciones.',sol:L(s.h)+warn('Para sumar o restar fracciones hay que ponerlas con el mismo denominador. Los denominadores no se suman.')}}},
+opsMul:{t:'ops',f(){const x=Math.random()<.25?[R(2,9),1]:coprime(2,10),y=coprime(2,12);const s=sMul(x,y);
+ return{prompt:P('Calcula y simplifica el resultado:')+`<span class="m">${F(x)} · ${F(y)}</span>`,fields:[{label:'Resultado (así: 3/4)',kind:'fraction',ans:s.r}],
+ hint:'Numerador por numerador y denominador por denominador.',sol:L(s.h)+(x[1]===1?P(`Un número entero es una fracción con denominador 1: ${x[0]} = ${fr(x[0],1)}.`):'')}}},
+opsDiv:{t:'ops',f(){const x=coprime(2,10),y=Math.random()<.25?[R(2,6),1]:coprime(2,10);const s=sDiv(x,y);
+ return{prompt:P('Calcula y simplifica el resultado:')+`<span class="m">${F(x)} : ${F(y)}</span>`,fields:[{label:'Resultado (así: 3/4)',kind:'fraction',ans:s.r,trapF:(n,d)=>simp([n,d]).join()===mulF(x,y).join()?'Has multiplicado en línea recta. Para dividir se multiplica en cruz.':null}],
+ hint:'Para dividir, multiplica en cruz: el numerador de la primera por el denominador de la segunda, y al revés.',sol:L(s.h)+P('Dividir es multiplicar en cruz (o multiplicar por la fracción dada la vuelta).')}}},
+opsComb:{t:'ops',f(){let x,y,z,form,txt,steps,res,ok;
+ do{x=coprime(2,8);y=coprime(2,8);z=coprime(2,8);form=R(1,4);ok=true;
+  if(form===1){const m=sMul(y,z),s=sAdd(x,m.r,1);txt=`${F(x)} + ${F(y)} · ${F(z)}`;steps=[['Primero la multiplicación:',m.h],['Después la suma:',s.h]];res=s.r}
+  else if(form===2){const m=sDiv(y,z),c=m.r[0]*x[1]-x[0]*m.r[1];if(c>=0){ok=false;continue}const s=sAdd(m.r,x,-1);txt=`${F(y)} : ${F(z)} − ${F(x)}`;steps=[['Primero la división:',m.h],['Después la resta:',s.h]];res=s.r}
+  else if(form===3){const s=sAdd(x,y,1),m=sMul(s.r,z);txt=`(${F(x)} + ${F(y)}) · ${F(z)}`;steps=[['Primero el paréntesis:',s.h],['Después la multiplicación:',m.h]];res=m.r}
+  else{if(x[0]*y[1]<=x[1]*y[0]){ok=false;continue}const s=sAdd(x,y,-1),m=sDiv(s.r,z);txt=`(${F(x)} − ${F(y)}) : ${F(z)}`;steps=[['Primero el paréntesis:',s.h],['Después la división:',m.h]];res=m.r}
+  if(res[1]>60||res[0]>80)ok=false}while(!ok);
+ return{prompt:P('Calcula y simplifica el resultado:')+`<span class="m">${txt}</span>`,fields:[{label:'Resultado (así: 3/4)',kind:'fraction',ans:res}],
+ hint:'Primero paréntesis, después multiplicaciones y divisiones, y al final sumas y restas.',sol:steps.map(([t,h])=>P(t)+L(h)).join('')+warn('Orden: paréntesis, luego multiplicaciones y divisiones, y al final sumas y restas.')}}},
+opsSimp:{t:'ops',f(){const[a,b]=coprime(2,12);const g=pick([2,3,4,5,6,8,9,10,12]);const n=a*g,d=b*g;
+ return{prompt:P('Simplifica hasta la fracción irreducible:')+`<span class="m">${fr(n,d)}</span>`,fields:[{label:'Fracción irreducible (así: 3/4)',kind:'fraction',ans:[a,b]}],
+ hint:`Busca el mayor número que divide a ${n} y a ${d} (su m.c.d.).`,
+ sol:L(`m.c.d.(${n}, ${d}) = ${g}`)+L(`${fr(n,d)} = ${fr(n+' : '+g,d+' : '+g)} = <b>${F([a,b])}</b>`)+P('También vale simplificar en varios pasos (entre 2, entre 3…) hasta que no se pueda más.')}}}
+};
+
+function startExam(){const q=[];Object.keys(TOPICS).forEach(t=>{const ids=Object.keys(G).filter(id=>G[id].t===t);const a=pick(ids);let b=pick(ids);while(b===a&&ids.length>1)b=pick(ids);if(t==='queda')b=a==='queda'?'quedaParte':'queda';q.push(a,b)});shuffle(q);st.exam={q,idx:0,res:[]};load(q[0])}
+
+const KEY='fracciones-ale-v1';
+let stats={};try{stats=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(stats))}catch(e){}}
+const st={mode:'practice',topic:'all',gen:null,ex:null,answered:false,last:null,streak:0,exam:null,confirm:false};
+
+function pickGen(){let t=st.topic;const ks=Object.keys(TOPICS);
+ if(t==='all'){const w=ks.map(k=>{const s=stats[k]||{ok:0,n:0};return(k==='queda'?1.5:1)+2*(1-(s.ok+1)/(s.n+2))});let r=Math.random()*w.reduce((a,b)=>a+b);t=ks[ks.length-1];for(let i=0;i<ks.length;i++){r-=w[i];if(r<=0){t=ks[i];break}}}
+ const ids=Object.keys(G).filter(id=>G[id].t===t);let id=pick(ids);let tries=0;while(ids.length>1&&id===st.last&&tries++<10)id=pick(ids);return id}
+
+function fieldHTML(fd,i){let inp;
+ if(fd.kind==='choice')inp=`<div class="choice" id="f${i}" data-v="">${fd.opts.map(o=>`<button type="button" class="opt" data-o="${o}" aria-pressed="false">${o}</button>`).join('')}</div>`;
+ else if(fd.kind==='shade'){const rows=fd.n/fd.cols,sz=Math.min(46,Math.floor(340/fd.cols));inp=`<div class="shwrap"><figure class="vz shade" id="f${i}" data-c="0" style="max-width:${fd.cols*sz*1.25+30}px;color:var(--ink)"><svg viewBox="0 0 ${fd.cols*sz+4} ${rows*sz+4}" role="group" aria-label="Figura para colorear">${grid(2,2,sz,rows,fd.cols,()=>null,{cell:true})}</svg></figure><span class="shcount" id="f${i}c">Coloreados: 0 de ${fd.n}</span></div>`}
+ else{const im=fd.kind==='number'?'numeric':'text';const ph=fd.kind==='fraction'?'p. ej. 3/4':'';
+  inp=`<input class="in" id="f${i}" inputmode="${im}" placeholder="${ph}" autocomplete="off" autocapitalize="off" spellcheck="false">`+(fd.unit?`<span class="unit">${fd.unit}</span>`:'')}
+ return`<div class="field" id="fd${i}"><label${fd.kind==='shade'||fd.kind==='choice'?'':` for="f${i}"`}>${fd.label}</label><div class="frow">${inp}</div><div class="fmsg" id="fm${i}"></div></div>`}
+
+function render(){
+ const c=$('#card');
+ if(st.mode==='exam'&&st.exam.idx>=st.exam.q.length)return renderSummary();
+ const ex=st.ex;const meta=st.mode==='exam'?`<span>Pregunta ${st.exam.idx+1} de ${st.exam.q.length}</span>`:`<span>${st.streak>1?`Racha: ${st.streak} seguidas`:''}</span>`;
+ c.innerHTML=`<div class="sheet"><div class="meta"><span>${TOPICS[G[st.gen].t]}</span>${meta}</div>
+ <div class="prompt">${ex.prompt}</div>
+ <form class="fields" id="frm" autocomplete="off">${ex.fields.map(fieldHTML).join('')}</form>
+ <div class="actions" id="acts"><button class="primary" id="check" type="button">Comprobar</button><button class="ghost" id="hintBtn" type="button">Pista</button></div>
+ <div class="hint" id="hint" hidden>${ex.hint}</div>
+ <div class="stamp" id="stamp" hidden></div>
+ <div id="res" hidden></div></div>`;
+ c.querySelectorAll('.choice').forEach(ch=>ch.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||st.answered)return;ch.dataset.v=b.dataset.o;ch.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',o===b?'true':'false'))}));
+ c.querySelectorAll('.shade').forEach(sh=>sh.addEventListener('click',e=>{const r=e.target.closest('.cell');if(!r||st.answered)return;r.classList.toggle('on');const k=sh.querySelectorAll('.cell.on').length;sh.dataset.c=k;document.getElementById(sh.id+'c').textContent=`Coloreados: ${k} de ${sh.querySelectorAll('.cell').length}`}));
+ $('#frm').addEventListener('submit',e=>e.preventDefault());
+ c.querySelectorAll('input').forEach(inp=>inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();st.answered?next():check()}}));
+ $('#check').onclick=check;
+ $('#hintBtn').onclick=()=>{$('#hint').hidden=!$('#hint').hidden};
+ const first=c.querySelector('input');if(first&&window.matchMedia('(hover:hover)').matches)first.focus({preventScroll:true});
+}
+
+function val(id){const e=document.getElementById(id);return e?e.value.trim():''}
+function checkField(fd,i){
+ switch(fd.kind){
+ case'number':{const raw=val('f'+i);const v=parseNum(raw);if(v===null)return{ok:false,msg:'Sin respuesta.'};if(Number.isNaN(v))return{ok:false,msg:/\//.test(raw)?'Te preguntan cuántos, así que la respuesta es un número, no una fracción. Usa la fracción para calcular la cantidad.':'Escribe solo un número.'};if(Math.abs(v-fd.ans)<1e-9)return{ok:true};const t=fd.trap&&fd.trap(v);if(t)return{ok:false,msg:t};return{ok:false,msg:''}}
+ case'fraction':{const s=val('f'+i).replace(/\s/g,'');if(!s)return{ok:false,msg:'Sin respuesta.'};const m=s.match(/^(-?\d+)(?:\/(\d+))?$/);if(!m)return{ok:false,msg:/[.,]/.test(s)?'Escribe el resultado como fracción, así: 3/4.':'Escribe la fracción así: 3/4.'};const n=+m[1],d=m[2]?+m[2]:1;if(!d)return{ok:false,msg:'El denominador no puede ser 0.'};const[an,ad]=fd.ans;
+  if(n*ad!==an*d){const t=fd.trapF&&fd.trapF(n,d);return{ok:false,msg:t||''}}
+  if(gcd(n,d)!==1&&!fd.anyEq)return{ok:false,msg:`El valor es correcto, pero falta simplificar: divide arriba y abajo entre ${gcd(n,d)}.`};return{ok:true}}
+ case'shade':{const k=+document.getElementById('f'+i).dataset.c;if(!k)return{ok:false,msg:'Sin respuesta.'};if(k===fd.ans)return{ok:true};const t=fd.trap&&fd.trap(k);return{ok:false,msg:t||`Has coloreado ${k} cuadros de ${fd.n}.`}}
+ case'choice':{const v=document.getElementById('f'+i).dataset.v;if(!v)return{ok:false,msg:'Elige una opción.'};return{ok:v===fd.ans}}
+ }}
+
+function check(){if(st.answered)return;const ex=st.ex;
+ const rs=ex.fields.map(checkField);
+ if(rs.every(r=>r.msg==='Sin respuesta.'||r.msg==='Elige una opción.')){$('#fm0').textContent=ex.fields[0].kind==='shade'?'Colorea la figura antes de comprobar.':'Escribe tu respuesta antes de comprobar.';return}
+ st.answered=true;const nOk=rs.filter(r=>r.ok).length;const all=nOk===rs.length;
+ rs.forEach((r,i)=>{const fd=$('#fd'+i);fd.classList.add(r.ok?'ok':'bad');$('#fm'+i).innerHTML=r.ok?'Bien.':(r.msg||'No es correcto.')});
+ document.querySelectorAll('#card input, #card .opt').forEach(e=>e.disabled=true);document.querySelectorAll('#card .shade').forEach(e=>e.classList.add('locked'));
+ const stamp=$('#stamp');stamp.hidden=false;stamp.className='stamp '+(all?'b':'mm');stamp.textContent=all?'B':'M';
+ const t=G[st.gen].t;
+ if(st.mode==='practice'){stats[t]=stats[t]||{ok:0,n:0};stats[t].n++;if(all)stats[t].ok++;save();st.streak=all?st.streak+1:0;renderProgress()}
+ else st.exam.res.push({gen:st.gen,score:nOk/rs.length});
+ const res=$('#res');res.hidden=false;
+ const verdict=all?`<p class="verdict b">¡Bien hecho!</p>`:`<p class="verdict mm">Repasa la solución paso a paso.</p>`;
+ const sol=`<div class="sol" id="sol"><h3>Solución</h3>${ex.sol}</div>`;
+ res.innerHTML=verdict+(all&&st.mode==='practice'?`<button class="linkbtn" id="showSol" type="button">Ver la solución</button><div hidden id="solWrap">${sol}</div>`:sol);
+ if($('#showSol'))$('#showSol').onclick=()=>{$('#solWrap').hidden=false;$('#showSol').hidden=true};
+ const acts=$('#acts');const last=st.mode==='exam'&&st.exam.idx===st.exam.q.length-1;
+ acts.innerHTML=`<button class="primary" id="nextBtn" type="button">${last?'Ver nota':'Siguiente'}</button>`+(st.mode==='practice'?`<button class="ghost" id="againBtn" type="button">Otro parecido</button>`:'');
+ $('#nextBtn').onclick=next;if($('#againBtn'))$('#againBtn').onclick=()=>load(st.gen);
+ $('#hint').hidden=true;$('#nextBtn').focus({preventScroll:true});
+}
+function load(id){st.gen=id;st.last=id;st.ex=G[id].f();st.answered=false;render()}
+function next(){if(st.mode==='exam'){st.exam.idx++;if(st.exam.idx>=st.exam.q.length)return renderSummary();load(st.exam.q[st.exam.idx])}else load(pickGen());$('#card').scrollIntoView({block:'nearest'})}
+function renderSummary(){const r=st.exam.res;const tot=r.reduce((a,b)=>a+b.score,0);const nota=Math.round(tot/r.length*100)/10;
+ $('#card').innerHTML=`<div class="sheet summary"><div class="meta"><span>Prueba terminada</span></div><h2>Tu nota</h2><div class="grade">${nf(nota)}</div>
+ <ul class="qlist">${r.map((x,i)=>`<li><b style="color:var(${x.score===1?'--ok':'--marker'})">${x.score===1?'B':'M'}</b><span>${i+1}. ${TOPICS[G[x.gen].t]}</span></li>`).join('')}</ul>
+ <p>${nota>=5?'Aprobado. Puedes repetir la prueba: cada vez salen ejercicios distintos.':'Repasa en «Practicar» los temas marcados con M y vuelve a intentarlo: cada prueba tiene ejercicios nuevos.'}</p>
+ <div class="actions"><button class="primary" id="again" type="button">Otra prueba</button><button class="ghost" id="toP" type="button">Volver a practicar</button></div></div>`;
+ $('#again').onclick=startExam;$('#toP').onclick=()=>setMode('practice')}
+function setMode(m){st.mode=m;$('#mPractice').setAttribute('aria-pressed',m==='practice');$('#mExam').setAttribute('aria-pressed',m==='exam');$('#chips').hidden=m==='exam';if(m==='exam')startExam();else{st.streak=0;load(pickGen())}}
+function renderChips(){const opts=[['all','Todo mezclado'],...Object.entries(TOPICS)];$('#chips').innerHTML=opts.map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${st.topic===k}">${v}</button>`).join('');
+ $('#chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.topic=b.dataset.k;renderChips();load(pickGen())})}
+function renderProgress(){const ks=Object.keys(TOPICS);const tot=ks.reduce((a,k)=>a+(stats[k]?.n||0),0);
+ $('#progress').innerHTML=`<h2>Tu progreso</h2>${ks.map(k=>{const s=stats[k]||{ok:0,n:0};const p=s.n?Math.round(s.ok/s.n*100):0;return`<div class="prow"><span>${TOPICS[k]}</span><div class="bar"><i class="${s.n&&p<60?'low':''}" style="width:${p}%"></i></div><span class="num">${s.ok}/${s.n}</span></div>`}).join('')}
+ <div class="pfoot"><span>${tot?`${tot} ejercicios hechos. «Todo mezclado» te da más de lo que peor llevas.`:'Aún no hay ejercicios hechos en este dispositivo.'}</span>${st.confirm?`<span class="rconf">¿Seguro? <button class="rbtn danger" id="rYes" type="button">Sí, borrar</button><button class="rbtn" id="rNo" type="button">Cancelar</button></span>`:`<button class="rbtn" id="rst" type="button"${tot?'':' disabled'}>Borrar progreso</button>`}</div>`;
+ if($('#rst'))$('#rst').onclick=()=>{st.confirm=true;renderProgress()};
+ if($('#rNo'))$('#rNo').onclick=()=>{st.confirm=false;renderProgress()};
+ if($('#rYes'))$('#rYes').onclick=()=>{stats={};save();st.confirm=false;st.streak=0;renderProgress()}}
+$('#card').addEventListener('click',e=>{const f=e.target.closest('.vz.anim');if(!f)return;const s=f.querySelector('svg');s.replaceWith(s.cloneNode(true))});
+$('#mPractice').onclick=()=>setMode('practice');
+$('#mExam').onclick=()=>setMode('exam');
+renderChips();renderProgress();load(pickGen());
+</script>
+</body>
+</html>

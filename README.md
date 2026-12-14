@@ -10,6 +10,7 @@ catalogo.js           Lista de niñas, asignaturas y apps (lo único que hay que
 ale/
   matematicas/
     tema1-repaso/     Repaso de Matemáticas (potencias, divisibilidad, fracciones, porcentajes, reglas de tres, problemas)
+    fracciones/       Fracciones: dibujos para colorear, fracción de una cantidad y de una fracción, problemas de «lo que queda», operaciones
   ham/
     temas-1-2/        Historia del Arte y de la Música, temas 1 y 2 (Paleolítico, megalitismo, Edad Media, Barroco)
     tema2-animado/    Fichas animadas: megalitismo (arte, tema 2) y Barroco (música, tema 3), hechas con GSAP

@@ -10,7 +10,8 @@ window.CATALOGO = {
     asignaturas: [
       {
         id: 'matematicas', nombre: 'Matemáticas', tono: 215, apps: [
-          { titulo: 'Repaso de Matemáticas', descripcion: 'Potencias, divisibilidad, m.c.d. y m.c.m., fracciones, porcentajes, reglas de tres y problemas', ruta: 'ale/matematicas/tema1-repaso/' }
+          { titulo: 'Repaso de Matemáticas', descripcion: 'Potencias, divisibilidad, m.c.d. y m.c.m., fracciones, porcentajes, reglas de tres y problemas', ruta: 'ale/matematicas/tema1-repaso/' },
+          { titulo: 'Fracciones', descripcion: 'Ver fracciones en dibujos (y colorearlas), fracción de una cantidad, fracción de una fracción, problemas de «lo que queda» y operaciones. Soluciones dibujadas paso a paso y prueba mixta', ruta: 'ale/matematicas/fracciones/' }
         ]
       },
       {
